@@ -1,0 +1,101 @@
+/* 1) Define color variables */
+:root {
+  --section-bg: #1a1a1a; /* background for sections */
+  --accent-color: #d1c7ff; /* title color */
+  --body-bg: #111111; /* page background */
+  --text-color: #d1c7ff; /* default text color */
+}
+
+/* 2) Global styles */
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background: var(--body-bg);
+  color: var(--text-color);
+}
+
+/* 3) Hero section */
+.hero-section {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: white;
+}
+
+.arrow {
+  font-size: 2rem;
+  margin-top: 1rem;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* 4) Section styling */
+section {
+  padding: 3rem 5%;
+  max-width: 900px;
+  margin: 100px auto;
+  background: var(--section-bg);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+section:nth-of-type(even) {
+  flex-direction: column-reverse;
+}
+
+section h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--accent-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+section p {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.7;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+
+/* 5) Reveal animation states */
+.hidden {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(50px);
+  transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.show {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* 6) Responsive layout for larger screens */
+@media (min-width: 768px) {
+  section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    text-align: left;
+  }
+
+  section:nth-of-type(even) {
+    flex-direction: row-reverse;
+  }
+
+  section p,
+  section h2 {
+    text-align: left;
+    max-width: 45%;
+  }
+}
